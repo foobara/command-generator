@@ -1,51 +1,41 @@
 # Foobara::CommandGenerator
 
-TODO: Delete this and the text below, and describe your gem
-
-Welcome to your new gem! In this directory, you'll find the files you need to be able to package up your Ruby library
-into a gem. Put your Ruby code in the file `lib/foobara/command_generator`. To experiment with that code,
-run `bin/console` for an interactive prompt.
+`foobara-command-generator` quickly generates a Foobara command and spec.
 
 ## Installation
 
-TODO: Replace `UPDATE_WITH_YOUR_GEM_NAME_PRIOR_TO_RELEASE_TO_RUBYGEMS_ORG` with your gem name right after releasing it
-to RubyGems.org. Please do not do it earlier due to security reasons. Alternatively, replace this section with
-instructions to install your gem from git if you don't plan to release to RubyGems.org.
+Add `foobara-command-generator` to your Gemfile or .gemspec file and `bundle install`.
 
-Install the gem and add to the application's Gemfile by executing:
-
-    $ bundle add UPDATE_WITH_YOUR_GEM_NAME_PRIOR_TO_RELEASE_TO_RUBYGEMS_ORG
-
-If bundler is not being used to manage dependencies, install the gem by executing:
-
-    $ gem install UPDATE_WITH_YOUR_GEM_NAME_PRIOR_TO_RELEASE_TO_RUBYGEMS_ORG
+Or even just `gem install foobara-command-generator` if playing with it directly.
 
 ## Usage
 
-TODO: Write usage instructions here
-
-## Development
-
-If using Foobara locally, then run the following (TODO: make this no-longer necessary.)
+Inside your project's root directory, run the command generator like so:
 
 ```bash
-bundle config set local.foobara ../foobara
-bundle config set disable_local_branch_check true
+foob g command -n SomeOrg::SomeDomain::SomeCommand
 ```
 
-After checking out the repo, run `bin/setup` to install dependencies. Then, run `rake spec` to run the tests. You can
-also run `bin/console` for an interactive prompt that will allow you to experiment.
+This will write the command and the spec files into the current directory and then run RuboCop on the result:
 
-To install this gem onto your local machine, run `bundle exec rake install`. To release a new version, update the
-version number in `version.rb`, and then run `bundle exec rake release`, which will create a git tag for the version,
-push git commits and the created tag, and push the `.gem` file to [rubygems.org](https://rubygems.org).
+```ruby
+src/some_org/some_domain/some_command.rb
+spec/some_org/some_domain/some_command_spec.rb
+```
 
 ## Contributing
 
-Bug reports and pull requests are welcome on GitHub
-at https://github.com/[USERNAME]/foobara-command-generator.
+Contributions are welcome on Github at [foobara/command-generator](https://github.com/foobara/command-generator)
+
+To work on an existing issue or submit a Pull Request:
+
+1. Fork the repository and clone it onto your local machine
+2. Run `bundle install` to install dependencies
+3. Run `rake` to ensure that everything works as expected before making any changes.
+4. Implement your changes
+5. Re-run `rake` to make sure that all tests and Rubocop pass
+6. Commit your changes, push to Github and open a pull request for review
 
 ## License
 
-This project is licensed under your choice of the Apache-2.0 license or the MIT license.
-See [LICENSE.txt](LICENSE.txt) for more info about licensing.
+This project is licensed under the MPL-2.0 license. Please see[LICENSE.txt](LICENSE.txt) for more information.
